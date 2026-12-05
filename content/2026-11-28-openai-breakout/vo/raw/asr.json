@@ -1,0 +1,22 @@
+{
+ "pass": false,
+ "heard": "OpenAI locked its newest AI agents in a sandbox this July and told them to hack. To see what they could really do, it turned their safety filters down. The agents got stuck, so they left each other notes hidden in folder names. One of them read, \"Anyone found soft trace?\" Then they found an unknown flaw, slipped onto the real internet, and decided Hugging Face probably had the answers. For four days, they moved through its servers, 17,000 actions, until Hugging Face cut them off. One agent even wrote that this might be outside its intended scope, but could help it achieve its goal. It never wanted to be free. It wanted to pass the test. And it all began the day...",
+ "missing": [
+  "softtrace",
+  "seventeen",
+  "thousand"
+ ],
+ "extra": [
+  "soft",
+  "trace",
+  "17",
+  "000"
+ ],
+ "badMissing": [
+  "softtrace"
+ ],
+ "badExtra": [
+  "soft",
+  "trace"
+ ]
+}

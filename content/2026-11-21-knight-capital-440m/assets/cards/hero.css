@@ -1,0 +1,36 @@
+
+/* Gate 2.5 hero styleframes */
+@font-face { font-family: "Tinos"; src: url(../../fonts/Tinos-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Tinos"; src: url(../../fonts/Tinos-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; }
+.hero-num { font-family: var(--font-display); font-weight: 900; font-stretch: 62%; font-size: 430px; line-height: .82; letter-spacing: -.045em;
+  color: #F3F2EE; text-shadow: 0 0 30px rgba(220,38,38,.55), 0 20px 80px rgba(0,0,0,.6); white-space: nowrap; }
+.cutout-subject { position: absolute; filter: drop-shadow(-30px 50px 50px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.8)); }
+.bg-graph { background-color: #EEECE6; background-image: url(../plates/paper-sec.jpg); background-size: cover; }
+.bg-graph::before { content: ""; position: absolute; inset: 0; background-image:
+  linear-gradient(rgba(70,110,150,.16) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(70,110,150,.16) 1.5px, transparent 1.5px),
+  linear-gradient(rgba(70,110,150,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(70,110,150,.07) 1px, transparent 1px);
+  background-size: 108px 108px, 108px 108px, 27px 27px, 27px 27px; }
+.paper-card { background: #ECE9E2 url(../plates/paper-sec.jpg) center/cover; color: #111216; padding: 34px 40px 38px;
+  box-shadow: 0 50px 90px rgba(0,0,0,.85), 0 8px 18px rgba(0,0,0,.6); }
+.paper-card .pc-head { font: 600 24px "JetBrains Mono", monospace; letter-spacing: .12em; color: #7F1D1D; margin-bottom: 16px; }
+.paper-card p { font: 400 44px/1.32 "Tinos", "Times New Roman", serif; margin: 0; }
+.hl { background: linear-gradient(180deg, transparent 52%, rgba(220,38,38,.45) 52%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sec-page { width: 900px; background: #FBFAF6 url(../plates/paper-sec.jpg) center/cover; color: #141417; padding: 56px 62px 46px;
+  box-shadow: 0 60px 110px rgba(14,14,17,.45), 0 10px 24px rgba(14,14,17,.3); font-family: "Tinos", "Times New Roman", serif; }
+.sec-page .sp-h { font: 700 34px "Tinos", serif; text-decoration: underline; margin-bottom: 22px; }
+.sec-page p { font: 400 33px/1.62 "Tinos", serif; margin: 0; text-align: left; text-indent: 60px; }
+.sec-page .sp-foot { margin-top: 30px; font: 400 24px "Tinos", serif; color: #444; text-align: center; }
+.mk { position: relative; display: inline-block; }
+.mk-svg { position: absolute; left: -14px; right: -14px; top: -16px; bottom: -14px; width: calc(100% + 28px); height: calc(100% + 30px); overflow: visible; }
+.mk-svg path { fill: none; stroke: #D7191F; stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .9; }
+.clipping { width: 860px; padding: 56px 64px 60px; background: url(../cutouts/clipping-paper.png) center/100% 100% no-repeat; color: #17171a;
+  filter: drop-shadow(0 40px 50px rgba(0,0,0,.9)); text-align: center; }
+.clipping .cl-date { font: 600 22px "JetBrains Mono", monospace; letter-spacing: .12em; border-bottom: 2px solid #17171a; padding-bottom: 12px; margin-bottom: 18px; }
+.clipping .cl-head { font: 700 50px/1.05 "EB Garamond", serif; text-transform: uppercase; letter-spacing: -.01em; }
+.clipping .cl-big { position: relative; display: inline-block; margin: 14px 0 4px; font: 900 190px/1 var(--font-display); font-stretch: 62%; color: #B91C1C; letter-spacing: -.03em; }
+.clipping .cl-loop { position: absolute; left: -60px; top: -30px; width: calc(100% + 120px); height: calc(100% + 60px); overflow: visible; }
+.clipping .cl-loop path { fill: none; stroke: #DC2626; stroke-width: 7; stroke-dasharray: 16 9; stroke-linecap: round; }
+.clipping .cl-sub { font: italic 400 38px "EB Garamond", serif; }
+.filmframe { position: absolute; inset: 0; pointer-events: none; z-index: 7; box-shadow: inset 0 0 0 14px #050506, inset 0 0 0 16px rgba(255,255,255,.08); }
+.filmframe .fb-l, .filmframe .fb-r { position: absolute; top: 50%; font: 500 15px "JetBrains Mono", monospace; letter-spacing: .3em; color: rgba(255,255,255,.35); writing-mode: vertical-rl; transform: translateY(-50%); }
+.filmframe .fb-l { left: 22px; } .filmframe .fb-r { right: 22px; transform: translateY(-50%) rotate(180deg); }

@@ -1,0 +1,77 @@
+# Noir Story Rules (override the SaaS defaults for `dark-story-reel` only)
+
+These rules apply only to the `dark-story-reel` pipeline. Where they conflict with `house-rules.md` (dead-centre framing, cursor arcs, slide-in-only text), these win for noir reels. The hard rules at the bottom always carry over.
+
+## Format lock (non-negotiable)
+- **Aspect ratio:** 9:16 vertical ONLY (`1080×1920`, 30 fps) for Instagram Reels and YouTube Shorts.
+- **Folder:** `content/<date>-<slug>/` only. Never generate 16:9 or 1:1 exports in this pipeline.
+- **UI safe zone:** keep all readable text, evidence callouts and key numbers inside `top: 220px`, `bottom: 400px`, `left: 64px`, `right: 160px` (the readable box is x 64–920, y 220–1520), so Reels/Shorts captions and action buttons never cover evidence.
+
+## Visual grammar (EarnEdits × dark investigative noir)
+- **Palette discipline:** 80 % obsidian (`#070709` / `#0D0E12`) + smoked crimson (`#B91C1C` / `#EF4444`) or cold forensic amber (`#D97706`). Reserve stark off-white graph paper (`#E7E5E0`, `.bg-evidence-grid`) strictly for high-contrast "evidence reveal" shock cuts (max 1–2 per reel).
+- **No sterile SaaS scenes:** every 4–6 seconds must anchor on a tactile visual: a halftone/dithered portrait, a transparent cut-out subject, a redacted document, a terminal card, or an animated SVG diagram. Never run more than one pure-typography beat back to back.
+- **Z-depth sandwiching:** giant condensed headlines sit *behind* transparent foreground cut-outs (Layer 1: dark atmosphere/grid → Layer 2: display type → Layer 3: foreground cut-out with drop shadow + subtle parallax drift).
+- **Asymmetry and subliminal flashes:** asymmetric editorial framing is encouraged. Rapid `0.18–0.35 s` evidence flashes (redacted stamps, glitch frames, micro-timestamps) are allowed as rhythmic jolts; primary readable headlines still hold ≥ 1.2 s.
+- **No cursor-arc clichés:** no SaaS mouse-cursor arcs unless animating an actual leaked UI/terminal interaction.
+- **Deterministic motion:** every animation, including film-grain jitter, vignette breathing and DrawSVG/MotionPath, is driven inside the scene's single paused GSAP timeline. Never CSS `@keyframes … infinite` or `requestAnimationFrame` loops.
+
+## Typography hierarchy (max 3 voices)
+1. **Impact display:** `Archivo` (800–900, condensed/tight tracking; `theme.css` default) or `Anton`, for headlines and Z-depth background words.
+2. **Narrative / mysterious accent:** `EB Garamond` or `Fraunces` (italic for sinister or ironic emphasis).
+3. **Forensic micro-copy:** `JetBrains Mono` for timestamps, ticker symbols, case numbers, SEC citations and bottom editorial footnotes.
+
+## Sound and pacing
+- **Voice:** deep, measured, dry investigative narration; never hype/YouTuber energy. Write explicit `[PAUSE 0.4s]` beats before plot twists.
+- **Silence drop-outs:** cut the music bed completely for `0.35–0.6 s` right before the climax twist or the final reframing line.
+
+## NON-NEGOTIABLE art direction (added 22 Nov 2026 after the Knight Capital v3 post-mortem)
+v3 failed because it looked like a dark SaaS dashboard: CSS clip-art objects, one off-topic stock photo, empty black voids, grey bokeh smudges, flat 2D slides. These rules exist so that never ships again. They override anything softer above.
+
+1. **HARD BAN on drawn real-world objects.** Never draw people, cash, clocks, servers, buildings, toggles/switches, dot-matrix grids, ECG/heartbeat lines, phones, charts-as-decoration or floating bokeh/particle circles with HTML, CSS or SVG. If the script mentions a real object, show a real photo or photoreal/matte-3D render of it.
+2. **70 %+ real-media mandate.** At least 8 of every 11 scenes (≥ 70 %) are anchored by real media:
+   - high-res real photography;
+   - a real-person cutout made with `backend/scripts/cutout-person.py`;
+   - a crop of the real archival or primary document (SEC filing, court docket, newspaper);
+   - photoreal or matte-3D imagery generated through Canva or Higgsfield.
+   HTML/CSS is allowed ONLY for typography, translucent HUD/evidence frames, film borders, and GSAP DrawSVG/MotionPath forensic annotations drawn ON TOP of real media.
+3. **EarnEdits depth and framing.**
+   - **Oversize focal cutouts:** they bleed past the frame edges. No shot may leave more than 25 % of the frame as dead, empty void.
+   - **3-layer Z-depth sandwich on every hero beat:** dark atmospheric real-photo BG → giant condensed headline → foreground transparent cutout overlapping the text, with a deep drop-shadow and its own parallax drift.
+   - **3D evidence:** evidence cards and documents are tilted with `perspective` + a subtle `rotateX/rotateY` (3–12°) and carry a real shadow. Never lay them dead flat.
+   - **Paper shots stay crisp:** evidence-grid/graph-paper shots carry no blur, smudge, bokeh or dust layers.
+4. **Mandatory visual inspection + Gate 2.5 (Styleframe Gate).**
+   - Open and look at every downloaded photo and every cutout PNG with the image-reading tool before using it.
+   - Reject anything off-topic, blurry, under 600 px on its short side, or watermarked. Log every rejection and its reason in `ASSETS.md`.
+   - Never animate a full reel blind. Build only the 3–4 hero scenes first, export stills with `npx hyperframes snapshot`, inspect them yourself, then STOP for the owner's "approved" before building any other scene or generating final audio.
+5. **Format lock.** `content/` stays 9:16 vertical, 1080×1920, Reels/Shorts only.
+6. **Audio hygiene.**
+   - Listen-check the VO tail. With `silencedetect`, confirm no word repeats or doubles after any splice, tempo change or loop seam.
+   - Never claim a music bed exists until it is mixed in.
+7. **Real people.** Portraits of real people come only from licensed or public-domain sources, credited in `ASSETS.md`. Visual treatments must not imply guilt the record doesn't support: use a neutral redaction bar rather than "evil" glowing eyes, unless a source establishes culpability.
+
+## Voice, transitions and sound (added 22 Nov 2026, Knight Capital v3 notes)
+- **Narrator:** always `node backend/scripts/voiceover.mjs script.txt vo noir`. Never the default Liam voice for this pipeline. The noir preset applies:
+  - voice: Christopher `jumP4YgL6qcL2qz3jaSF`, deep and close;
+  - model: `eleven_multilingual_v2`;
+  - settings: stability 0.38, similarity 0.80, style 0.35, speed 0.93;
+  - cinema-VO chain: highpass 65 Hz, +3 dB @110 Hz, +2 dB @3.5 kHz, 3:1 compression.
+- **Loop line:** the last line is a complete bridge phrase that flows into the first line, e.g. "…And all it took was—" into "Forty-five minutes." Trim in the silence after the last word, never mid-syllable, and verify the tail with a speech-to-text pass.
+- **Zero void frames:** frame 0 of every scene is fully populated. A scene never fades in from black, and never fades to an empty background before the next cut. No blank gaps anywhere.
+- **Two-sided kinetic transitions only.** Outgoing and incoming scenes overlap across every cut: mounts overlap by about 0.25 s on alternating tracks. Rotate these mechanics:
+  1. Zoom-through match cut: push into a detail at about scale 3.2, then burst out of the matching shape in the next scene.
+  2. Two-sided whip-pan: 0.22 s out plus 0.25 s in (`expo.out`), with motion blur and stretch on both sides, in the same direction.
+  3. 2-frame crimson/white exposure flash on major contrast flips, paired with `impact-bass`.
+  4. Foreground paper/card sweep crossing the full frame to mask the cut.
+  - Never a one-sided whip into a frozen photo; never a dead hard cut between unrelated scenes.
+- **Asset variety:** no plate is used as the main background in more than 2 scenes, and no gimmick (torn clipping, red marker loop) appears more than twice per reel.
+- **Score:** two stages from `music.mjs`, mixed audibly under the VO (ducked, never buried):
+  - a brooding sub-drone for Acts 1–2;
+  - an urgent mechanical or ticking pulse for the escalation;
+  - a hard 0.4–0.5 s full-music silence before the thesis line.
+  Whooshes only on whip/zoom transitions; impact-bass on every contrast flip. Master −14 LUFS / −1.5 dBTP.
+
+## Hard rules carried over
+- Never write "You see".
+- Whooshes only under visible motion. Exception for this pipeline: soft typing/click sounds are allowed under terminal cards and forensic timestamps (overrides the house "no typing sounds" rule).
+- Master the final render to −14 LUFS / −1.5 dBTP.
+- Every claim sourced; allegations about real people attributed, never stated as fact.

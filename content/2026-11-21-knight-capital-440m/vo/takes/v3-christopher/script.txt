@@ -1,0 +1,16 @@
+Forty-five minutes.
+That's how long it took one computer to buy three and a half billion dollars of stock... that nobody had asked for.
+August first, twenty-twelve. Knight Capital handles one in every ten American stock trades.
+In the days before, a technician installs new code on eight trading servers. ... One gets skipped.
+On that eighth server sleeps a feature Knight abandoned in two thousand three. Power Peg.
+And the new code reuses its on-switch.
+At eight-oh-one a.m., the system starts sending a warning. "Power Peg disabled."
+Ninety-seven emails. ... Nobody reads them.
+At nine-thirty, the market opens. Two hundred and twelve small orders wake the dead code.
+It has forgotten how to count what it has already filled. So it never stops.
+Four million trades. Three hundred ninety-seven million shares.
+Then the engineers try a fix. They pull the new code from the seven healthy servers. ... Now all eight are running the ghost.
+When it finally stops, Knight has lost more than four hundred and sixty million dollars.
+Within a week, it needs a four-hundred-million-dollar rescue just to stay alive.
+No hacker. No rogue trader. Just code nobody deleted.
+And all it took was...

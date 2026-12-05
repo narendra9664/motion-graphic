@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Knight Capital · evidence components</title>
+<!-- Proof sheet for Gate 1.5. Each <section> is a self-contained component to copy into compositions/scene-XX.html.
+     Text sources: SEC Release No. 34-70694 (public domain, US government work). -->
+<link rel="stylesheet" href="../../theme.css" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #070709; width: 1080px; }
+  .sheet { display: flex; flex-direction: column; gap: 60px; padding: 60px 0; align-items: center; }
+  .label { font: 600 20px var(--font-mono); letter-spacing: .2em; color: #6b6a66; text-transform: uppercase; width: 920px; margin-bottom: -40px; }
+
+  /* 1 · SEC order card ------------------------------------------------ */
+  .sec-doc { width: 860px; padding-bottom: 190px !important; background: var(--paper); color: var(--paper-ink); padding: 64px 70px 70px; position: relative;
+             box-shadow: 0 40px 80px rgba(0,0,0,.8); transform: rotate(-1.2deg);
+             background-image: repeating-linear-gradient(0deg, transparent 0 41px, var(--paper-grid) 41px 42px); }
+  .sec-doc .cap { font: 600 22px var(--font-serif); text-align: center; letter-spacing: .06em; line-height: 1.45; }
+  .sec-doc .meta { display: flex; justify-content: space-between; margin: 34px 0 30px; font: 500 20px var(--font-mono); border-top: 2px solid var(--paper-ink); border-bottom: 2px solid var(--paper-ink); padding: 14px 0; }
+  .sec-doc .matter { font: italic 400 30px var(--font-serif); text-align: center; margin-bottom: 30px; }
+  .sec-doc .matter b { font-style: normal; font-weight: 600; letter-spacing: .04em; }
+  .sec-doc p { font: 400 30px/1.55 var(--font-serif); margin: 0 0 18px; }
+  .sec-doc .rd { display: inline-block; height: 26px; background: var(--paper-ink); vertical-align: middle; margin: 0 4px; }
+  .sec-doc mark { color: inherit; padding: 0 2px; background: linear-gradient(180deg, transparent 55%, rgba(220,38,38,.42) 55%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .sec-doc .para { font: 600 24px var(--font-mono); color: var(--crimson-deep); }
+  .stamp { position: absolute; right: 60px; bottom: 50px; transform: rotate(-6deg); border: 6px solid var(--crimson); color: var(--crimson);
+           font: 800 34px var(--font-mono); letter-spacing: .06em; padding: 12px 22px; text-transform: uppercase; opacity: .92; mix-blend-mode: multiply; }
+
+  /* 2 · "Power Peg disabled" inbox ---------------------------------- */
+  .inbox { width: 860px; font-family: var(--font-mono); color: var(--ink-light); padding: 0; overflow: hidden; }
+  .inbox .bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 30px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 22px; color: var(--ink-muted); letter-spacing: .12em; }
+  .inbox .count { font: 800 64px var(--font-display); color: var(--crimson); letter-spacing: 0; }
+  .inbox .row { display: grid; grid-template-columns: 110px 150px 1fr; gap: 10px; padding: 18px 30px; font-size: 26px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .inbox .row .n { color: #5c5b57; }
+  .inbox .row .t { color: var(--amber-forensic); }
+  .inbox .row.unread .s { font-weight: 800; }
+  .inbox .row.fade { opacity: .45; } .inbox .row.fade2 { opacity: .2; }
+  .inbox .foot { padding: 20px 30px; font-size: 20px; color: var(--ink-muted); letter-spacing: .1em; }
+
+  /* 3 · SMARS rack, 8 servers --------------------------------------- */
+  .rack { width: 620px; background: linear-gradient(180deg,#16171d,#0c0d11); border: 2px solid #2a2b31; border-radius: 14px; padding: 26px 26px 20px; box-shadow: 0 40px 80px rgba(0,0,0,.8); }
+  .rack .title { font: 600 20px var(--font-mono); color: var(--ink-muted); letter-spacing: .2em; margin-bottom: 18px; display: flex; justify-content: space-between; }
+  .unit { display: grid; grid-template-columns: 70px 1fr 150px; align-items: center; height: 74px; margin-bottom: 12px; padding: 0 20px;
+          background: linear-gradient(180deg,#22232a,#18191f); border: 1px solid #30313a; border-radius: 6px; font: 600 22px var(--font-mono); color: var(--ink-light); }
+  .unit .id { color: var(--ink-muted); }
+  .unit .vents { height: 26px; background: repeating-linear-gradient(90deg,#0b0c10 0 6px,transparent 6px 12px); opacity: .9; margin-right: 24px; }
+  .unit .st { text-align: right; font-size: 18px; letter-spacing: .1em; color: var(--ink-muted); }
+  .unit .st::before { content: "●  "; }
+  .unit.ghost { border-color: var(--crimson); background: linear-gradient(180deg,#3a0e0e,#1c0808); box-shadow: 0 0 40px rgba(220,38,38,.45), inset 0 0 30px rgba(220,38,38,.2); }
+  .unit.ghost .st { color: var(--crimson); }
+  .unit.ghost .id { color: var(--crimson); }
+
+  /* 4 · Cash stack + ledger ----------------------------------------- */
+  .cash { width: 860px; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+  .ledger { width: 860px; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink-light); border-bottom: 2px solid var(--ink-light); }
+  .ledger div { padding: 24px 28px; font: 600 22px var(--font-mono); color: var(--ink-muted); letter-spacing: .14em; }
+  .ledger div + div { border-left: 2px solid var(--ink-light); }
+  .ledger b { display: block; font: 800 78px var(--font-display); color: var(--ink-light); letter-spacing: -.02em; margin-top: 8px; }
+  .ledger .short b { color: var(--crimson); }
+  .loss { font: 800 120px var(--font-display); color: var(--crimson); letter-spacing: -.03em; line-height: 1; }
+  .loss small { display: block; font: 600 22px var(--font-mono); color: var(--ink-muted); letter-spacing: .16em; text-align: center; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="label">01 · sec-doc — SEC order, ¶15 + ¶27 stamp</div>
+  <section class="sec-doc" id="cmp-sec-doc">
+    <div class="cap">UNITED STATES OF AMERICA<br/>Before the<br/>SECURITIES AND EXCHANGE COMMISSION</div>
+    <div class="meta"><span>Release No. 70694</span><span>October 16, 2013</span><span>File No. 3-15570</span></div>
+    <div class="matter">In the Matter of<br/><b>KNIGHT CAPITAL AMERICAS LLC</b></div>
+    <p><span class="para">15.</span> <span class="rd" style="width:250px"></span> <span class="rd" style="width:120px"></span> <mark>One of Knight's technicians did not copy the new code to one of the eight SMARS computer servers.</mark> <span class="rd" style="width:300px"></span> <span class="rd" style="width:180px"></span></p>
+    <div class="stamp">This action worsened the problem · ¶27</div>
+  </section>
+
+  <div class="label">02 · inbox — "Power Peg disabled", 97 before the open</div>
+  <section class="inbox glass-evidence-card" id="cmp-inbox">
+    <div class="bar"><span>SMARS · BNET REJECT</span><span class="count">97</span></div>
+    <div class="row unread"><span class="n">#001</span><span class="t">08:01</span><span class="s">Power Peg disabled</span></div>
+    <div class="row unread"><span class="n">#002</span><span class="t">--:--</span><span class="s">Power Peg disabled</span></div>
+    <div class="row unread"><span class="n">#003</span><span class="t">--:--</span><span class="s">Power Peg disabled</span></div>
+    <div class="row unread fade"><span class="n">#004</span><span class="t">--:--</span><span class="s">Power Peg disabled</span></div>
+    <div class="row unread fade2"><span class="n">#005</span><span class="t">--:--</span><span class="s">Power Peg disabled</span></div>
+    <div class="foot">97 MESSAGES · BEFORE 09:30 OPEN · 0 READ</div>
+  </section>
+
+  <div class="label">03 · rack — 8 SMARS servers, #8 never updated</div>
+  <section class="rack" id="cmp-rack">
+    <div class="title"><span>SMARS · ROUTER CLUSTER</span><span>RLP DEPLOY</span></div>
+    <div class="unit"><span class="id">01</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit"><span class="id">02</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit"><span class="id">03</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit"><span class="id">04</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit"><span class="id">05</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit"><span class="id">06</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit"><span class="id">07</span><span class="vents"></span><span class="st">NEW CODE</span></div>
+    <div class="unit ghost"><span class="id">08</span><span class="vents"></span><span class="st">POWER PEG</span></div>
+  </section>
+
+  <div class="label">04 · cash — stacks + long/short ledger + loss</div>
+  <section class="cash" id="cmp-cash">
+    <svg width="860" height="420" viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="engr" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#0E0E11" stroke-width="1.2" opacity=".35"/></pattern>
+        <linearGradient id="side" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cfcdc7"/><stop offset="1" stop-color="#8d8b86"/></linearGradient>
+      </defs>
+      <!-- three bricks of notes, isometric-ish; each brick = top face + front face + band -->
+      <g id="brick" transform="translate(70 230)">
+        <path d="M0 40 L180 0 L360 40 L180 80 Z" fill="#E8E6E1"/><path d="M0 40 L180 0 L360 40 L180 80 Z" fill="url(#engr)"/>
+        <path d="M0 40 L180 80 L180 160 L0 120 Z" fill="url(#side)"/>
+        <path d="M180 80 L360 40 L360 120 L180 160 Z" fill="#6f6d68"/>
+        <path d="M0 40 L180 80 L180 160 L0 120 Z" fill="url(#engr)" opacity=".6"/>
+        <path d="M70 55 L250 15 L270 20 L90 60 Z M70 55 L90 60 L90 140 L70 135 Z" fill="#DC2626"/>
+        <path d="M90 60 L270 20 L270 100 L90 140 Z" fill="none"/>
+      </g>
+      <use href="#brick" x="360" y="0"/>
+      <use href="#brick" x="180" y="-90"/>
+      <use href="#brick" x="0" y="-180" opacity="0"/>
+    </svg>
+    <div class="ledger"><div>NET LONG · 80 STOCKS<b>$3.5B</b></div><div class="short">NET SHORT · 74 STOCKS<b>$3.15B</b></div></div>
+    <div class="loss">−$460M+<small>LOSS · SEC REL. 34-70694 ¶17</small></div>
+  </section>
+
+</div>
+<script>if(location.hash=="#b")document.querySelector(".sheet").style.marginTop="-1880px";</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+---
+name: dark-story-reel
+description: "Produces dark, mysterious 9:16 vertical Reels/Shorts (45–75s) telling unheard stories of business, technology, AI, and fintech in an EarnEdits-inspired mixed-media noir style. Enforces mandatory primary-source deep research before scripting and strict vertical-only output."
+---
+
+# Dark Story Reel Pipeline (9:16 Vertical Only)
+
+**Studio Rule Precedence:** Follow universal rules in `backend/workflows/house-rules.md` and style overrides in `backend/workflows/noir-story-rules.md`. Where third-party skills (`hyperframes`, `animated-diagrams`, `media-use`, `saas-motion-kit`) disagree, `noir-story-rules.md` wins.
+
+**STRICT FORMAT CONTRACT:** This skill belongs to Frontend 1 (`content/`). Every project MUST be `1080×1920` (9:16 vertical) for Reels & Shorts. Refuse or warn before creating any 16:9 composition inside `content/`.
+
+---
+
+## Gate 1 — Mandatory Deep Research Dossier (`RESEARCH.md`) & Script (`SCRIPT.md`)
+
+**NEVER write a script from model memory or a single Wikipedia summary.** Before drafting a single spoken line, run a structured deep-research pass using Firecrawl / web search across at least **4 distinct sources**, prioritizing primary records.
+
+### Step 1A: Deep Research Protocol (Save to `RESEARCH.md`)
+Investigate the topic across these 5 mandatory layers:
+1. **Primary Records & Artifacts:** Hunt for SEC filings, court dockets, patent numbers, GitHub commits, engineering post-mortems, declassified memos, earnings transcripts, or archived contemporaneous news reports. Record exact URLs, dates, figures, and verbatim quotes.
+2. **The Unheard Angle:** Identify what mainstream summaries get wrong or omit. Find the obscure engineer, hidden technical loophole, forgotten memo, or silent financial mechanism that actually caused the event.
+3. **Timeline of Escalation:** Build a timestamped chronology (minute-by-minute, day-by-day, or quarter-by-quarter) with verified numbers so the visual diagrams are factually airtight.
+4. **Fact-Check & Myth Filter:** Flag any viral internet myth surrounding the story and explicitly mark what is proven vs. alleged. Never state unverified speculation as fact.
+5. **Visual Proof Inventory:** Extract 5–7 real on-screen artifacts from the research (exact dollar figures, real ticker/filing IDs, verbatim 6–10 word quotes, real timestamps, system architecture steps) to render as terminal cards, redacted docs, or SVG flowcharts.
+
+### Step 1B: 4-Act Suspense Script (Save to `SCRIPT.md`, 45–75s / ~115–175 words)
+Distill `RESEARCH.md` down to the sharpest narrative spine—do NOT overload the viewer with trivia. Structure strictly as:
+- **0–4s | The Anomaly (Hook):** Drop mid-mystery with a paradox, impossible number, or chilling consequence. Zero greetings, zero "Today we're talking about...", zero "You see".
+- **4–18s | The Hidden Mechanism:** Introduce the obscure person, dormant code, or backroom decision using concrete artifacts from `RESEARCH.md`.
+- **18–40s | The Escalation / System Map:** Trace how the ripple spread across markets, models, or billions of dollars. Include at least one `[CONTRAST FLIP]` moment where an overlooked piece of proof changes everything.
+- **40–65s | The Chilling Reframe & Seamless Loop:** End with a punchy, quotable thesis line preceded by `[SILENCE 0.4s]`, engineered so the last 3 words flow grammatically back into frame 1's opening hook.
+
+Mark inline cues in `SCRIPT.md`: `[PAUSE 0.4s]`, `[CONTRAST FLIP]`, `[EVIDENCE: <exact citation>]`, `[SILENCE 0.5s]`.
+
+> **STOP — GATE 1 APPROVAL:** Present `RESEARCH.md` (with source links + unheard angle) and `SCRIPT.md` to the owner. Do not proceed until `"approved"`.
+
+---
+
+## Gate 1.5 — Real-Media Asset Manifest (`ASSETS.md`)
+
+The non-negotiable art-direction rules in `noir-story-rules.md` apply here. Real media is the reel; HTML is only type, frames and annotations.
+
+1. Check `backend/assets/` first for reusable logos, SFX, fonts or textures.
+2. Plan the scene list so that **at least 8 of 11 scenes (≥ 70 %)** are anchored by real media:
+   - real photography;
+   - real-person cutouts;
+   - crops of the actual primary document, rendered from the real PDF with PyMuPDF (`fitz`), never retyped;
+   - photoreal or matte-3D renders from Canva or Higgsfield.
+3. **Source:** try public-domain or licensed archives first (Wikimedia Commons, Library of Congress, Unsplash/Pexels licence), then generate via Canva or Higgsfield. Record source URL, licence and credit for every file.
+4. **Inspect:** open every downloaded image and every cutout with the image-reading tool. Reject off-topic, blurry, under-600-px, watermarked or badly-cut files, and log each rejection with its reason.
+5. **Process people:** `python backend/scripts/cutout-person.py in.jpg out.png --noir [--outline out.svg]`.
+   - It removes the background, trims, applies grayscale with a crimson rim, and exports the exact-silhouette SVG path for a DrawSVG outline.
+   - Optionally run `.claude/skills/media-use/scripts/dither.mjs` for the engraved look.
+6. **Save:** processed files go in `assets/cutouts/` (people, objects) and `assets/plates/` (full-frame photos). Never draw a real-world object in CSS/SVG as a stand-in.
+
+---
+
+## Gate 2 — Noir Storyboard & Palette Arc (`storyboard/STORYBOARD.md`)
+
+Create a numbered shot table (typically 9–14 scenes for a 55s vertical reel—switching visual modes every 3.5–5.5 seconds). Each row MUST specify:
+- **Shot # & Timecode** (mapped to script beats)
+- **Voice Line**
+- **Mode (`OBSIDIAN` | `CRIMSON` | `EVIDENCE-GRID`)** — enforce at least 1 high-contrast flip to `EVIDENCE-GRID` for the core proof reveal
+- **Z-Depth Stack** (Layer 1 BG → Layer 2 Behind-Type → Layer 3 Cutout/UI/SVG Diagram)
+- **Motion & GSAP Mechanic** (e.g., `DrawSVG` chalk loop, `MotionPath` serpentine timeline, 2.5D stacked terminal cards, scale-slam, glitch-cut)
+- **Transition into Next Shot** (transform-driven: zoom-through, whip-mask, hard contrast flash, or scale-match—never lazy crossfades)
+
+> **STOP — GATE 2 APPROVAL:** Present `ASSETS.md` + `storyboard/STORYBOARD.md` to the owner. Do not build scenes until `"approved"`.
+
+Each storyboard row also names its real-media anchor file, and the table must show ≥ 70 % real-media scenes.
+
+---
+
+## Gate 2.5 — Styleframe Gate (never animate blind)
+
+1. Build ONLY the 3–4 hero scenes: the hook, the mechanism/person, the evidence flip and the collapse. Use real VO timings if the VO exists; otherwise use placeholder timing.
+2. Export stills with `npx hyperframes snapshot --at <hero moments>`. Open every still with the image-reading tool and check it against the art-direction checklist:
+   - real media anchors the frame;
+   - Z-depth sandwich on the hero beat;
+   - cutout bleeds past the edge;
+   - ≤ 25 % dead void;
+   - 3D-tilted evidence;
+   - crisp paper, with no smudges or bokeh;
+   - text inside the safe zone.
+3. Fix and re-snapshot until the stills pass, then present them with `ASSETS.md`.
+
+> **STOP — GATE 2.5 APPROVAL:** Do not build the remaining scenes, generate final VO/music or render the full reel until the owner says `"approved"`.
+
+---
+
+## Gate 3 — Voiceover & Picture Pass (VO-Locked 9:16, only after Gate 2.5 approval)
+
+1. Scaffold the vertical project via `node backend/scripts/new-project.mjs content <slug> --style dark-story` (creates `content/<date>-<slug>/` at `1080×1920`).
+2. Generate deep, measured voiceover + word timestamps via `backend/scripts/voiceover.mjs` → `vo/vo.mp3` and `vo/words.json`.
+3. Build each scene in `compositions/scene-XX.html` strictly locked to `vo/words.json` word timestamps:
+   - One paused GSAP timeline (`window.timeline` / HyperFrames seek contract) per scene.
+   - Respect 9:16 Reels/Shorts safe zones (`top: 220px`, `bottom: 400px`, `right: 160px`).
+   - Use `DrawSVGPlugin` / `MotionPathPlugin` from `vendor/gsap/` for forensic diagrams and chalk highlights.
+   - Include deterministic animated film grain + radial spotlight vignette on every dark scene.
+4. Render picture + VO only, then run QA:
+   - `npx hyperframes check` (zero layout/contrast/overflow errors)
+   - `node backend/scripts/motion-profile.mjs` (verify no dead flatlines > 1.2s)
+   - `node backend/scripts/watch-video.mjs` (Gemini 8–10 fps critique targeting ≥8.5/10 on visual tension, depth, and readability)
+
+> **STOP — GATE 3 APPROVAL:** Present render + QA report to the owner. Fix flagged shots before audio.
+
+---
+
+## Gate 4 — Noir Sound Design & −14 LUFS Master
+
+1. Generate a dark, brooding instrumental bed via `backend/scripts/music.mjs` (prompt for dark ambient sub-bass drone, muted analog pulse, subtle tension strings, zero upbeat corporate percussion).
+2. Place SFX strictly on visual impact frames using `backend/assets/sfx/` and `.claude/skills/media-use/audio/assets/sfx/`:
+   - `impact-bass-1.mp3` / `impact-bass-2.mp3` on every `OBSIDIAN` ↔ `EVIDENCE-GRID` contrast flip and hero reveal.
+   - `glitch-1.mp3`..`glitch-3.mp3` on micro-glitch cuts and corrupted data reveals.
+   - `riser.mp3` leading into the Act 3 escalation climax.
+   - `typing.mp3` / `click-soft.mp3` under terminal cards and forensic timestamps.
+   - `whoosh-cinematic.mp3` ONLY under rapid scale/camera transforms.
+3. Duck the music bed under VO and insert a **hard silence cut** (`0.35s–0.6s`) right before the final reframing thesis line.
+4. Render full mix and master via `backend/scripts/finish-audio.mjs` to `renders/<slug>-social.mp4` at **−14 LUFS / −1.5 dBTP** without re-encoding video.
+
+> **STOP — GATE 4 APPROVAL & CLOSE-OUT:** Deliver `-social.mp4`. Copy reusable cutouts, LUTs, or SFX back to `backend/assets/` and update its README index.
+
+---
+
+## Studio implementation notes
+- **Art-direction contract:** the "NON-NEGOTIABLE art direction" section of `backend/workflows/noir-story-rules.md`: no drawn real-world objects, ≥ 70 % real media, oversize cutouts, Z-depth sandwich, 3D evidence, crisp paper, Gate 2.5 styleframes.
+- **Person cutouts:** `python backend/scripts/cutout-person.py in.jpg out.png --noir --outline out.svg` (uses `npx hyperframes remove-background`, then OpenCV for trim, noir grade and silhouette path).
+- **Primary-document crops:** render the real PDF page with PyMuPDF (`fitz`) at 3× and crop. Never retype a filing as HTML.
+- **Template:** `--style dark-story` scaffolds from `backend/templates/dark-story-9x16/`: `theme.css` (palette, three modes, Z-depth layers, safe-frame, type classes, glass evidence card, redacted bar, vignette, film rails, grain), `vendor/gsap/` (GSAP 3.15 + DrawSVG, MotionPath, MorphSVG, registered in `index.html`), `compositions/scene-01.html` (Z-depth hook demo) and `assets/cutouts/hero.png` (placeholder silhouette).
+- **Timeline contract:** each scene is a `<template>` whose paused timeline is registered as `window.__timelines["scene-XX"]`; `index.html` mounts scenes with `data-composition-src`, `data-start` and `data-duration`.
+- **Fonts:** `theme.css` requests Archivo, EB Garamond and JetBrains Mono by family name; the HyperFrames compiler fetches and embeds them, so no local font files are needed.
+- **Safe-zone overlay:** add class `show` to the `.safe-guide` div in `index.html` while building; remove it before rendering.
+- **Dither:** `node .claude/skills/media-use/scripts/dither.mjs --input in.png --out out.png --palette "#070709,#E8E6E1" --point-size 3` (add a crimson stop for a duotone).
+- **Typing/click SFX** under terminal cards are an explicit exception for this pipeline to the house "no typing sounds" rule.

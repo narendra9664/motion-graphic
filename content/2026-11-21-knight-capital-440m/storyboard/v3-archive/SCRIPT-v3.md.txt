@@ -1,0 +1,49 @@
+# SCRIPT.md · "The Ghost on Server 8" (working title)
+
+9:16 · target 55–60 s · ~155 words · deep, measured, dry investigative voice · status: **Gate 1, awaiting approval**
+
+Loop: the last line ends on **"forty-five minutes."** and the reel restarts on **"Forty-five minutes."**
+
+## Act 1 · The Anomaly (0–5 s)
+
+> **Forty-five minutes.** That's how long it took one computer to buy three and a half billion dollars of stock nobody asked for.
+`[EVIDENCE: SEC Rel. 34-70694 ¶17 · ≈ $3.5B net long, 80 stocks]`
+
+## Act 2 · The Hidden Mechanism (5–18 s)
+
+> August first, 2012. Knight Capital handles one in ten American stock trades.
+`[EVIDENCE: ¶11 · ~10% of listed U.S. equity trading]`
+> A technician installs new code on eight servers. `[PAUSE 0.4s]` One gets skipped.
+`[EVIDENCE: ¶15 · "did not copy the new code to one of the eight SMARS computer servers"]`
+> That server still holds Power Peg, a feature abandoned in 2003. And the new code reuses its on-switch.
+`[EVIDENCE: ¶13–14 · repurposed flag; Power Peg unused since 2003]`
+
+## Act 3 · The Escalation (18–42 s)
+
+> At 8:01 a.m., a warning starts arriving. "Power Peg disabled." Ninety-seven emails. `[PAUSE 0.4s]` Nobody reads them.
+`[EVIDENCE: ¶19 · 97 "BNET reject" emails before 9:30]`
+> At 9:30, two hundred and twelve small orders wake the dead code. It can't count what it has already filled, so it never stops. Four million trades.
+`[EVIDENCE: ¶16–17 · 212 parent orders → 4M executions, 397M shares, 154 stocks]`
+> `[CONTRAST FLIP]` Then the fix. Engineers pull the new code from the seven healthy servers. `[PAUSE 0.4s]` Now all eight run the ghost.
+`[EVIDENCE: ¶27 · "This action worsened the problem"]`
+
+## Act 4 · The Chilling Reframe + Loop (42–58 s)
+
+> Knight loses more than four hundred and sixty million dollars, and needs a rescue within a week.
+`[EVIDENCE: ¶17 · "over $460 million"; Reuters, 6 Aug 2012 · $400M rescue]`
+> No hacker. No rogue trader. Just code nobody deleted, `[SILENCE 0.5s]` and forty-five minutes.
+
+*(→ loops to "Forty-five minutes. That's how long…")*
+
+## Notes for the owner
+
+- **Word count:** see the line count below; trimmed to stay inside 115–175 words (~55–60 s at a slow read with three pauses and the silence). The 397 million shares and the $3.15B short side move to on-screen evidence instead of narration.
+- **Accuracy choices:**
+  - "Typo" and "one line of code" are avoided (both myths per RESEARCH.md).
+  - The loss is the SEC's "more than $460 million"; Knight's own day-two figure was $440M.
+  - The technician stays anonymous and ungendered.
+  - No minute-level times beyond 8:01 and 9:30, since those are the only ones in the primary record.
+- **One simplification to approve:** "It can't count what it has already filled" paraphrases ¶14 and ¶16 (the fill-counting function was moved in 2005, so the code kept sending orders after parent orders were filled).
+- **Contrast flip:** the rollback that spread the fault (¶27) is the evidence-grid shock cut.
+- **Silence drop-out:** before "and forty-five minutes."
+- **Title options:** "The Ghost on Server 8" (recommended) · "97 Warnings Nobody Read" · "The $460 Million Switch Nobody Turned Off".

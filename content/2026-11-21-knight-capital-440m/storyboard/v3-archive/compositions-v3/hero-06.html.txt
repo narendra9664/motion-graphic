@@ -1,0 +1,38 @@
+<template>
+  <div class="stage bg-graph" id="hero-06-stage" data-composition-id="hero-06" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="hero-06-cam" style="position:absolute;inset:0;">
+<div class="layer-type-back" style="display:flex;justify-content:center;align-items:flex-start;padding-top:230px;">
+  <div id="h06-97" class="hero-num" style="font-size:620px;color:#B91C1C;text-shadow:none;" data-layout-allow-occlusion>97</div>
+</div>
+<div class="layer-ui">
+  <div style="position:absolute;left:70px;top:560px;perspective:1800px;">
+    <div id="h06-page" class="sec-page" style="transform:rotateX(9deg) rotateY(9deg) rotateZ(2.2deg);">
+      <div class="sp-h">BNET Reject E-mail Messages</div>
+      <p><b>19.</b>&nbsp;&nbsp;On August 1, Knight also received orders eligible for the RLP but that were designated for pre-market trading. SMARS processed these orders and, beginning at approximately 8:01 a.m. ET, an internal system at Knight generated automated e-mail messages (called “BNET rejects”) that referenced SMARS and identified an error described as <span class="mk" style="white-space:nowrap;">“Power Peg disabled.”<svg viewBox="0 0 100 30" preserveAspectRatio="none" class="mk-svg" data-layout-ignore><path id="h06-m1" d="M50 2 C 85 0, 101 8, 99 16 C 97 27, 60 30, 30 28 C 6 26, -1 18, 3 10 C 8 3, 30 1, 58 4" /></svg></span> Knight’s system sent <span class="mk" style="white-space:nowrap;">97 of these e-mail messages<svg viewBox="0 0 100 30" preserveAspectRatio="none" class="mk-svg" data-layout-ignore><path id="h06-m2" d="M2 24 C 20 27, 45 21, 70 25 S 95 23, 99 22" /></svg></span> to a group of Knight personnel before the 9:30 a.m. market open. Knight did not design these types of messages to be system alerts, and Knight personnel generally did not review them when they were received.</p>
+      <div class="sp-foot">Release No. 70694 &nbsp;/&nbsp; File No. 3-15570 &nbsp;·&nbsp; 6</div>
+    </div>
+  </div>
+  <div id="h06-tag" class="forensic-tag" style="position:absolute;left:64px;top:240px;color:var(--paper-ink);">SEC ORDER ¶19 // 08:01 → 09:30 ET</div>
+</div>
+    </div>
+    
+    <div class="filmframe" data-layout-ignore><div class="fb-l">KCG // SEC 34-70694 // REEL 01</div><div class="fb-r">ARCHIVAL // 9:16</div></div>
+  </div>
+  <script>
+    (function () {
+      const D = 3.0;
+      const tl = gsap.timeline({ paused: true });
+      
+      
+tl.fromTo("#h06-97",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.5,ease:"expo.out"},0.05);
+tl.fromTo("#h06-page",{y:300,opacity:0,rotationX:22},{y:0,opacity:1,rotationX:9,duration:.75,ease:"power4.out"},0.2);
+tl.fromTo("#h06-page",{rotationY:9},{rotationY:5,duration:D-0.2,ease:"none"},0.2);
+tl.fromTo("#h06-m1",{drawSVG:"0%"},{drawSVG:"100%",duration:.6,ease:"power2.inOut"},1.0);
+tl.fromTo("#h06-m2",{drawSVG:"0%"},{drawSVG:"100%",duration:.45,ease:"power2.out"},1.5);
+tl.fromTo("#h06-tag",{opacity:0},{opacity:1,duration:.3},0.1);
+
+      tl.set({}, {}, D);
+      window.__timelines["hero-06"] = tl;
+    })();
+  </script>
+</template>

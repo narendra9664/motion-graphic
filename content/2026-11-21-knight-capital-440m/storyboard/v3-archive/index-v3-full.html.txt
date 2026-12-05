@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- The Ghost on Server 8 · Knight Capital, 1 Aug 2012 · v3 · 1080x1920. Rules: backend/workflows/noir-story-rules.md -->
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="assets/cards/hero.css" />
+    <link rel="stylesheet" href="assets/cards/reel.css" />
+    <script src="vendor/gsap/gsap.min.js"></script>
+    <script src="vendor/gsap/DrawSVGPlugin.min.js"></script>
+    <script src="vendor/gsap/MotionPathPlugin.min.js"></script>
+    <script src="vendor/gsap/MorphSVGPlugin.min.js"></script>
+    <script>gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin, MorphSVGPlugin);</script>
+    <style>#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--obsidian); }</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.75" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="m01" data-composition-id="scene-01" data-composition-src="compositions/scene-01.html" data-start="0.000" data-duration="2.950" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="m02" data-composition-id="scene-02" data-composition-src="compositions/scene-02.html" data-start="2.700" data-duration="3.850" data-track-index="2" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="m03" data-composition-id="scene-03" data-composition-src="compositions/scene-03.html" data-start="6.300" data-duration="5.650" data-track-index="1" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="m04" data-composition-id="scene-04" data-composition-src="compositions/scene-04.html" data-start="11.700" data-duration="6.200" data-track-index="2" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="m05" data-composition-id="scene-05" data-composition-src="compositions/scene-05.html" data-start="17.650" data-duration="8.400" data-track-index="1" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="m06" data-composition-id="scene-06" data-composition-src="compositions/scene-06.html" data-start="25.800" data-duration="8.500" data-track-index="2" data-width="1080" data-height="1920" style="z-index:7"></div>
+      <div id="m07" data-composition-id="scene-07" data-composition-src="compositions/scene-07.html" data-start="34.050" data-duration="6.050" data-track-index="1" data-width="1080" data-height="1920" style="z-index:8"></div>
+      <div id="m08" data-composition-id="scene-08" data-composition-src="compositions/scene-08.html" data-start="39.850" data-duration="7.800" data-track-index="2" data-width="1080" data-height="1920" style="z-index:9"></div>
+      <div id="m09" data-composition-id="scene-09" data-composition-src="compositions/scene-09.html" data-start="47.400" data-duration="7.450" data-track-index="1" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="m10" data-composition-id="scene-10" data-composition-src="compositions/scene-10.html" data-start="54.600" data-duration="4.500" data-track-index="2" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="m11" data-composition-id="scene-11" data-composition-src="compositions/scene-11.html" data-start="58.850" data-duration="4.500" data-track-index="1" data-width="1080" data-height="1920" style="z-index:12"></div>
+      <div id="m12" data-composition-id="scene-12" data-composition-src="compositions/scene-12.html" data-start="63.100" data-duration="6.650" data-track-index="2" data-width="1080" data-height="1920" style="z-index:13"></div>
+      <div class="safe-guide" data-layout-ignore></div>
+      <audio id="a-vo" src="vo/vo.mp3" data-start="0" data-track-index="20" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 69.75);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

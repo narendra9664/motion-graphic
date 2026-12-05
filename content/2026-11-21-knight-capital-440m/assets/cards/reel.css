@@ -1,0 +1,16 @@
+
+/* full-reel additions (tools/build_reel.py) */
+.paper-strip { background: #ECE9E2 url(../plates/paper-sec.jpg) center/cover; color: #111216; padding: 18px 30px; font: italic 400 50px/1.25 "EB Garamond", serif;
+  box-shadow: 0 30px 60px rgba(0,0,0,.85); white-space: nowrap; }
+.paper-strip b { font-style: normal; color: #B91C1C; }
+.red-chip { font: 600 28px "JetBrains Mono", monospace; letter-spacing: .12em; color: #F3F2EE; background: #B91C1C; padding: 10px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.7); white-space: nowrap; }
+.bay-glow, .bay-red { position: absolute; opacity: 0; mix-blend-mode: screen; }
+.bay-glow { background: radial-gradient(ellipse at 50% 50%, rgba(235,240,255,.55), rgba(200,210,230,.18) 55%, rgba(0,0,0,0) 85%); }
+.bay-red { background: radial-gradient(ellipse at 50% 50%, rgba(255,60,60,.95), rgba(220,38,38,.55) 50%, rgba(127,29,29,0) 85%); box-shadow: 0 0 120px 30px rgba(220,38,38,.4); }
+.bay-chip { position: absolute; opacity: 0; font: 700 28px "JetBrains Mono", monospace; color: #070709; background: #F3F2EE; padding: 4px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+.rubber-stamp { position: absolute; right: 40px; bottom: 120px; transform: rotate(-12deg); border: 7px solid #C8161D; color: #C8161D; font: 800 64px "JetBrains Mono", monospace;
+  letter-spacing: .08em; padding: 10px 26px; opacity: 0; mix-blend-mode: multiply; }
+.stamp-card { width: 860px; background: #ECE9E2 url(../plates/paper-sec.jpg) center/cover; border: 8px solid #C8161D; color: #C8161D; text-align: center;
+  font: 800 60px/1.15 "JetBrains Mono", monospace; text-transform: uppercase; padding: 34px 30px; box-shadow: 0 50px 90px rgba(0,0,0,.85); }
+.stamp-card small { display: block; font-size: 24px; letter-spacing: .2em; margin-top: 14px; color: #7F1D1D; }
+.hl { background-repeat: no-repeat; }

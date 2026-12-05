@@ -3,7 +3,7 @@
 Reusable assets for every video in this project. Before making or downloading a logo, sound or bed, look here first.
 After a project, copy anything that will likely come up again into the right folder and add a row below.
 The original logo files the owner supplied are kept untouched in `logos/originals/`.
-Also here: `fonts/` (Anton + Inter woff2 with fonts.css) and `library/` (Mixkit music and SFX, local only, see library/LICENSES.md).
+Also here: `fonts/` (Anton + Inter woff2 with fonts.css, plus Archivo-Variable and its italic for dark-story reels, OFL) and `library/` (Mixkit music and SFX, local only, see library/LICENSES.md).
 
 ## logos/  (square, trimmed, transparent PNG, ~4% padding)
 | File | What | Size | Notes |
@@ -50,6 +50,7 @@ Place audio at start = hit time - peak offset.
 | tense-to-drop-tech-124bpm-44s.mp3 | tense tech, drop, energetic |
 | upbeat-tech-pluck-120bpm-61s.mp3 | upbeat tech reel, drums from bar 1, plucky arp, beats at 0.055 + 0.5n s (Astryx reel) |
 | playful-curious-pluck-104bpm-61s.mp3 | playful, curious explainer bed: sparse 4 s intro, light groove, thins out at the end so it loops (EGM reel) |
+| dark-minimal-groove-95bpm-56s.mp3 | dark-story / EarnEdits bed: hypnotic minimal groove, muted warm kick, dark pad, sub bass; 0.52 s silent lead-in, content to 52.8 s (Knight Capital v4). Mix about 9 dB under the VO. |
 | premium-saas-launch-110bpm-30s.mp3 | polished SaaS launch bed, airy pads + plucks, steady energy (shape drops/lifts yourself with a lowpass + volume crossfade, see the Quillra project) |
 
 ## brands/
@@ -60,6 +61,9 @@ Place audio at start = hit time - peak offset.
 | astryx/ | astryx-wordmark-blue.png, astryx-wordmark-white.png (keyed from the official README banner), astryx-symbol.svg, astryx-banner.jpg |
 
 ## images/
+| File | What |
+|---|---|
+| nyse-facade-4x5.jpg | New York Stock Exchange facade with flags, 960x1200, cool desaturated grade, for a floating photo card. Unsplash `xnzSgqyP8Hs` (Unsplash Licence) |
 Empty for now: add reusable photos and backgrounds here.
 
 ## characters/  (cut-out, transparent PNG, 1080 px; made with Canva generate-image + HyperFrames remove-background)
@@ -72,3 +76,29 @@ Empty for now: add reusable photos and backgrounds here.
 | File | What |
 |---|---|
 | avatar-rebuilt.svg | the user's profile mark rebuilt in SVG (3 rounded white-to-black gradient bars forming a triangle on black). Replace with the original file when the user provides it. |
+
+## cutouts/  (real-photo cutouts, transparent PNG, for dark-story / EarnEdits reels)
+| File | What | Source |
+|---|---|---|
+| server-module.png | single rack server module front, metal grille + status LED (LED at 10.5%/6.8% of width/height), printed label painted out; 640 px | Unsplash `oZPwn40zCK4` |
+| usd-100-bill.png | real $100 bill, straightened, 1200 px | Unsplash `oCKWot5jzIw` |
+| stressed-man-noir.png | anonymous man, head in hands, noir grade with crimson rim, 1340 px (desk masked off) | Unsplash `BpTqCNotBLI` |
+| anon-man-frontal-cut.png | anonymous man, frontal head-and-shoulders, colour cutout | Unsplash `259k4Lslfjw` |
+| anon-man-halftone-crimson.png | same, dithered halftone (#050507 / #5C0508 / #E5E5E3), dark eye sockets for glowing-eye overlays at (460,1089)/(692,1096) when placed at left -210, top 640, width 1500 | Unsplash `259k4Lslfjw` |
+All Unsplash Licence: free for commercial use, no attribution required (credited anyway in the project's ASSETS.md). Anonymous people only; never present them as a named real person.
+| hooded-dev-laptop.png | anonymous hooded developer typing at a laptop, face shadowed, cool grade (wall clock masked out) | Unsplash `sDWFII7EBkU` |
+| engineer-glasses-cut.png | anonymous engineer in glasses, 3/4 view, colour cutout | Unsplash `uvUMP4FtEXw` |
+| engineer-glasses-halftone-violet.png | same, violet halftone (#06040C / #4B1FA6 / #ECE8F4) with violet rim; eye glows sit at (438,1051)/(692,1015) when placed at left -260, top 560, width 1500 | Unsplash `uvUMP4FtEXw` |
+| unicorn-gold.png | golden unicorn figurine ("unicorn valuation" visual), background removed by hand | Unsplash `-l_EZkgghrg` |
+| vault-wheel-round.png | round cutout of a steel bank-vault locking wheel, 680 px (shows "Mosler Safe Co." on the dial) | Unsplash `3wPJxh-piRw` |
+
+### Added 29 Nov 2026 — true EarnEdits look (OpenAI breakout reel). Halftones are cream/ink (#EDE6DA / #141012), made with `backend/scripts/halftone.py in.png out.png [cell] [mix] [contrast] [maxw]`
+| File | What | Source |
+|---|---|---|
+| server-halftone.png | server-module.png as cream/ink halftone, 640 px (LED top-left) | Unsplash `oZPwn40zCK4` |
+| engineer-halftone-ink.png | anonymous engineer in glasses, profile, cream/ink halftone; glasses glow at (250-480, 560-700) when placed left -10, top 470, width 1100 | Unsplash `qLypTcjzTmA` |
+| knob-clean-cut.png / knob-halftone.png | black rotary knob, "TONE" label inpainted out, colour cut + halftone | Unsplash `4IeVPAlwz0Y` |
+| padlock-open-cut.png / padlock-halftone.png | open padlock with key ring (shackle rebuilt by mask), colour cut + halftone | Unsplash `iC4BsZQaREg` |
+| answer-sheet-halftone.png | bubble answer sheet crop (rectangular, not cut out), halftone, 1200 px | Unsplash `cbEvoHbJnIE` |
+| robot-halftone.png | AI-generated cyborg head and shoulders, halftone 1500 px; red eye glows at (357,957)/(599,928) when placed left -93, top 520, width 1500. **User-supplied Freepik image: check its licence/attribution before reuse.** | Freepik `188544-36457` (user download) |
+Fonts added to `fonts/`: Fraunces-Variable (display serif, use weight 800, opsz 144), Caveat-Variable (red marker notes), JetBrainsMono-Regular — all OFL.

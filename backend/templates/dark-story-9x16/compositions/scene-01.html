@@ -1,0 +1,75 @@
+<template>
+  <!-- Scene 01 — Noir Z-Depth Hook (9:16). Demo copy: replace with lines from SCRIPT.md / RESEARCH.md. -->
+  <div class="stage bg-obsidian" id="s01-stage" data-composition-id="scene-01" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <!-- Layer 1: dark grid + spotlight glow (inherits .bg-obsidian) -->
+    <div class="layer-bg" id="s01-bg"></div>
+
+    <!-- Layer 2: giant condensed typography BEHIND the cutout -->
+    <div class="layer-type-back" style="display:flex;align-items:center;justify-content:center;padding-bottom:260px;">
+      <div id="s01-hero" class="headline-giant text-glow-crimson" data-layout-allow-occlusion>45 MIN</div>
+    </div>
+
+    <!-- Layer 3: foreground cutout (replace assets/cutouts/hero.png) -->
+    <div class="layer-cutout">
+      <img id="s01-cutout" class="cutout-subject" src="assets/cutouts/hero.png" style="width:760px;left:160px;top:440px;opacity:0;" alt="" />
+    </div>
+
+    <!-- Layer 4: safe-zone forensic card + hand-drawn chalk loop (DrawSVGPlugin) -->
+    <div class="layer-ui">
+      <div class="safe-frame" style="justify-content:space-between;">
+        <div id="s01-case" class="forensic-tag">CASE FILE // 08.01.2012 // 09:30 EST</div>
+        <div id="s01-card" class="glass-evidence-card" style="position:relative;margin-top:auto;">
+          <div class="forensic-tag" style="color:#EF4444;margin-bottom:10px;">ANOMALY DETECTED</div>
+          <div class="narrative-serif">
+            One forgotten line of code burned <span style="color:#FF3B3B;">$440,000,000</span> before lunch.
+          </div>
+          <svg viewBox="0 0 420 120" style="position:absolute;right:24px;bottom:14px;width:360px;height:105px;overflow:visible;">
+            <path id="s01-chalk" d="M 28,64 C 45,18 360,12 392,58 C 414,94 315,112 185,108 C 68,104 8,86 38,44"
+              fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 5: analog polish (vignette, film-stock edge, deterministic grain) -->
+    <div class="layer-overlays" data-layout-ignore>
+      <div class="vignette"></div>
+      <div class="film-rail left">CASEBOOK 400 // 9:16 VERT</div>
+      <div class="film-rail right">ARCHIVAL RECORD // DO NOT DISTRIBUTE</div>
+      <svg class="grain-layer" id="s01-grain" width="1200" height="2040">
+        <filter id="s01-noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" /></filter>
+        <rect width="100%" height="100%" filter="url(#s01-noise)" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Single paused timeline per scene (HyperFrames seek contract). Times are local to this scene.
+      const D = 4.0;
+      const tl = gsap.timeline({ paused: true });
+
+      // Deterministic stepped film-grain jitter (12 steps per second)
+      const steps = Math.ceil(D * 12);
+      for (let i = 0; i < steps; i++) tl.set("#s01-grain", { x: ((i * 37) % 50) - 25, y: ((i * 53) % 50) - 25 }, i / 12);
+
+      // Slow camera push on the whole stage so nothing ever stands still
+      tl.fromTo("#s01-stage", { scale: 1.0 }, { scale: 1.045, duration: D, ease: "none" }, 0);
+
+      // Beat 1 (0.05 s): headline slams into the Z-depth layer
+      tl.fromTo("#s01-hero", { scale: 1.32, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.05);
+      tl.fromTo("#s01-case", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+
+      // Beat 2 (0.35 s): foreground cutout rises OVER the headline (Z-depth parallax)
+      tl.fromTo("#s01-cutout", { y: 110, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.75, ease: "power4.out" }, 0.35);
+      tl.to("#s01-cutout", { y: -18, duration: 2.9, ease: "none" }, 1.1);
+
+      // Beat 3 (1.25 s): glass evidence card + DrawSVG chalk loop
+      tl.fromTo("#s01-card", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 1.25);
+      tl.fromTo("#s01-chalk", { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.75, ease: "power2.inOut" }, 1.75);
+
+      tl.set({}, {}, D);
+      window.__timelines["scene-01"] = tl;
+    })();
+  </script>
+</template>

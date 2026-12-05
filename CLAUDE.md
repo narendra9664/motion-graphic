@@ -5,6 +5,7 @@ This repo is a motion graphics studio. Videos are HyperFrames projects (HTML + G
 1. Read `backend/workflows/house-rules.md` before any video work. It wins over every skill.
 2. Pick the pipeline:
    - Reels/shorts for social growth -> skill `content-reel`, projects in `content/`.
+   - Dark investigative story reels (noir, 9:16 only) -> skill `dark-story-reel`, `new-project.mjs content <slug> --style dark-story`.
    - Client explainers, promos, launch videos -> skill `client-video`, projects in `client/<client>/`.
 3. Create projects with `node backend/scripts/new-project.mjs ...`; never build in the repo root.
 4. Shared assets live in `backend/assets/` (check its README first; add reusable assets back).

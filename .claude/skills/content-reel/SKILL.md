@@ -7,6 +7,7 @@ description: The audience-growth pipeline. Make a vertical reel/short (9:16, 30-
 
 Everything here is published only on social media to grow the audience. Projects live in `content/<yyyy-mm-dd>-<slug>/`.
 Read `backend/workflows/house-rules.md` first; it overrides every other skill.
+**Dark investigative stories** (scandals, collapses, unheard business/tech/AI/fintech stories) use the **dark-story-reel** skill instead: noir look, research dossier first, 9:16 only.
 
 ## 0. Ask first (one message)
 Idea or topic (or offer 3-4 trending picks), ratio (default 9:16), look (reuse or new), and whether the owner supplies images or you source them.

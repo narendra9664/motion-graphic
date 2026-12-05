@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Dark Story 9:16 (1080x1920 ONLY). Rules: backend/workflows/noir-story-rules.md -->
+    <link rel="stylesheet" href="theme.css" />
+    <script src="vendor/gsap/gsap.min.js"></script>
+    <script src="vendor/gsap/DrawSVGPlugin.min.js"></script>
+    <script src="vendor/gsap/MotionPathPlugin.min.js"></script>
+    <script src="vendor/gsap/MorphSVGPlugin.min.js"></script>
+    <script>gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin, MorphSVGPlugin);</script>
+    <style>#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--obsidian); }</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920" data-motion-blur="on">
+      <!-- one mount per scene; add scene-02, scene-03 ... with their own data-start / data-duration -->
+      <div id="s01" data-composition-id="scene-01" data-composition-src="compositions/scene-01.html" data-start="0" data-duration="4" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <!-- safe-zone overlay: add class "show" while building, remove before render -->
+      <div class="safe-guide" data-layout-ignore></div>
+      <!-- sound goes in last: vo, music bed (with the hard silence cut before the final line), SFX on impact frames -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, __DUR__);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

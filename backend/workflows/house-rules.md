@@ -1,6 +1,7 @@
 # House rules (apply to every video, content or client)
 
 These are the owner's rules. When a skill says otherwise, these win.
+Exception: dark story reels follow `noir-story-rules.md` for look, framing, motion and type (asymmetry, subliminal flashes, no cursor arcs, typing sounds under terminal cards); the hard rules there still apply.
 
 ## The four-step workflow
 1. **Ingredients first.** Gather logos (high-res), real UI screenshots, brand fonts and colours, and the images the script needs. Ask for anything missing before building. Ask for the ratio and the idea before any content video.

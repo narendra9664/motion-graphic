@@ -6,7 +6,12 @@ import { cpSync, readdirSync, readFileSync, writeFileSync, statSync, existsSync,
 import { join } from "node:path";
 import { ROOT } from "./_env.mjs";
 
-const [kind, a, b, c] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const si = argv.indexOf("--style");
+const style = si >= 0 ? argv.splice(si, 2)[1] : "";
+const [kind, a, b, c] = argv;
+const darkStory = ["dark-story", "noir"].includes(style);
+if (darkStory && kind !== "content") { console.error("--style dark-story is 9:16 content only (Frontend 1)."); process.exit(1); }
 if (!["content", "client"].includes(kind) || !a) {
   console.log("node backend/scripts/new-project.mjs content <slug> [seconds]\nnode backend/scripts/new-project.mjs client <client-name> <slug> [seconds]");
   process.exit(1);
@@ -19,7 +24,7 @@ const seconds = Number((isClient ? c : b) || (isClient ? 30 : 60));
 const dest = isClient ? join(ROOT, "client", slugify(a), slug) : join(ROOT, "content", slug);
 if (existsSync(dest)) { console.error(`Already exists: ${dest}`); process.exit(1); }
 mkdirSync(dest, { recursive: true });
-cpSync(join(ROOT, "backend", "templates", isClient ? "client-16x9" : "reel-9x16"), dest, { recursive: true });
+cpSync(join(ROOT, "backend", "templates", isClient ? "client-16x9" : darkStory ? "dark-story-9x16" : "reel-9x16"), dest, { recursive: true });
 
 const fill = (dir) => {
   for (const f of readdirSync(dir)) {
@@ -30,9 +35,9 @@ const fill = (dir) => {
   }
 };
 fill(dest);
-for (const d of ["renders", "ingredients", "assets/img", "assets/sfx", "assets/music", "storyboard"]) mkdirSync(join(dest, d), { recursive: true });
-writeFileSync(join(dest, "meta.json"), JSON.stringify({ id: slug, name: slug, kind, createdAt: new Date().toISOString() }, null, 2));
+for (const d of ["renders", "ingredients", "assets/img", "assets/sfx", "assets/music", "storyboard", ...(darkStory ? ["assets/cutouts", "vo"] : [])]) mkdirSync(join(dest, d), { recursive: true });
+writeFileSync(join(dest, "meta.json"), JSON.stringify({ id: slug, name: slug, kind, style: darkStory ? "dark-story" : "default", createdAt: new Date().toISOString() }, null, 2));
 writeFileSync(join(dest, "BRIEF.md"), isClient
   ? `# ${a} — ${b}\n\nFill in with backend/workflows/client-brief.md, then draft the storyboard.\n`
   : `# ${a}\n\n- Idea in one sentence:\n- Ratio: 9:16\n- Images needed:\n\nWrite the script with the short-form-script skill, then the storyboard.\n`);
-console.log(`Created ${dest}\nNext: cd into it, then ask Claude: "${isClient ? "use the client-video skill" : "use the content-reel skill"}".`);
+console.log(`Created ${dest}\nNext: cd into it, then ask Claude: "${isClient ? "use the client-video skill" : darkStory ? "use the dark-story-reel skill" : "use the content-reel skill"}".`);
